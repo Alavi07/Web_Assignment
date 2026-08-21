@@ -1,72 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inventory Management System</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory Management System</title>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+  <header class="header">
+    <h1 class="title">Inventory Management System</h1>
+    <button id="addBtn" class="add-btn">+ Add Product</button>
+  </header>
+  <main class="main">
 
-    <header>
+    <section class="card">
+      <h2 class="section-title">Products</h2>
+      <p id="message" class="message">Loading products</p>
+      <div class="table-container">
+        <table class="product-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Quantity</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="productTable">
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-        <div>
-
-            <h1>
-                Inventory Management System
-            </h1>
+  </main>
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <h2 id="formTitle" class="form-title">Add Product</h2>
+      <form id="productForm">
+        <input type="hidden" id="productId">
+        <label class="form-label">
+          Product Name
+          <input type="text" id="name" required>
+        </label>
+        <label class="form-label">
+          Category
+          <input type="text" id="category" required>
+        </label>
+        <label class="form-label">
+          Price
+          <input type="number" id="price" min="0" step="0.01" required>
+        </label>
+        <label class="form-label">
+          Quantity
+          <input type="number" id="quantity" min="0" step="1" required>
+        </label>
+        <div class="form-actions">
+          <button type="button" id="cancelBtn" class="cancel-btn">
+            Cancel
+          </button>
+          <button type="submit" class="save-btn">
+            Save
+          </button>
         </div>
-
-        <button>
-            Add Product
-        </button>
-    </header>
-
-    <main>
-        <section>
-
-            <article>
-                <span>
-                    Total Products
-                </span>
-                <strong>
-                    0
-                </strong>
-
-            </article>
-            <article>
-                <span>
-                    Total Units
-                </span>
-                <strong>
-                    0
-                </strong>
-            </article>
-            <article>
-                <span>
-                    Inventory Value
-                </span>
-                <strong>
-                    $0.00
-                </strong>
-            </article>
-
-        </section>
-
-        <section>
-            <input type="search" placeholder="Search">
-            <select>
-                <option value="">
-                    All Categories
-                </option>
-            </select>
-            <button>
-                Refresh
-            </button>
-        </section>
-
-    <script src="app.js"></script>
+      </form>
+    </div>
+  </div>
+  <script src="app.js"></script>
 </body>
-
 </html>
