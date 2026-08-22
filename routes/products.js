@@ -5,6 +5,7 @@ const router = express.Router();
 
 router.post("/", async (req, res) => {
   try {
+    console.log("Product received:", req.body);
     const product = new Product({
       name: req.body.name,
       category: req.body.category,
@@ -12,12 +13,14 @@ router.post("/", async (req, res) => {
       quantity: req.body.quantity
     });
     const savedProduct = await product.save();
+    console.log("Product saved:", savedProduct);
     res.status(201).json(savedProduct);
 
-  } 
-  catch (error) {
+  } catch (error) {
+    console.error("CREATE PRODUCT ERROR:", error);
+
     res.status(400).json({
-      message: "Failed to create product"
+      message: error.message
     });
   }
 });
